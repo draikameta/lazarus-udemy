@@ -1,8 +1,8 @@
 object DM: TDM
   OldCreateOrder = False
   Height = 150
-  HorizontalOffset = 1605
-  VerticalOffset = 824
+  HorizontalOffset = 1380
+  VerticalOffset = 768
   Width = 215
   object ZConnection1: TZConnection
     ControlsCodePage = cCP_UTF8

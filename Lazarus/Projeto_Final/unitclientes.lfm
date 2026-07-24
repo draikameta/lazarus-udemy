@@ -1,22 +1,23 @@
 object FormClientes: TFormClientes
-  Left = 1227
+  Left = 578
   Height = 358
-  Top = 457
-  Width = 680
+  Top = 345
+  Width = 872
   Align = alCustom
   BorderIcons = []
   Caption = 'Cadastro de Clientes'
   ClientHeight = 358
-  ClientWidth = 680
+  ClientWidth = 872
+  OnActivate = FormActivate
   LCLVersion = '3.2.0.0'
   object Panel1: TPanel
     Left = 0
     Height = 50
     Top = 308
-    Width = 680
+    Width = 872
     Align = alBottom
     ClientHeight = 50
-    ClientWidth = 680
+    ClientWidth = 872
     Color = clTeal
     ParentBackground = False
     ParentColor = False
@@ -284,7 +285,7 @@ object FormClientes: TFormClientes
     Left = 0
     Height = 308
     Top = 0
-    Width = 680
+    Width = 872
     ActivePage = tbsDados
     Align = alClient
     TabIndex = 1
@@ -295,7 +296,7 @@ object FormClientes: TFormClientes
     object tbsDados: TTabSheet
       Caption = 'Dados do Cliente'
       ClientHeight = 280
-      ClientWidth = 672
+      ClientWidth = 864
       object lbID: TLabel
         Left = 24
         Height = 25

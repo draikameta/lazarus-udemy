@@ -1,13 +1,14 @@
 object FormClientes: TFormClientes
-  Left = 1227
+  Left = 952
   Height = 358
-  Top = 457
+  Top = 475
   Width = 680
   Align = alCustom
   BorderIcons = []
   Caption = 'Cadastro de Clientes'
   ClientHeight = 358
   ClientWidth = 680
+  OnActivate = FormActivate
   LCLVersion = '3.2.0.0'
   object Panel1: TPanel
     Left = 0
@@ -386,7 +387,7 @@ object FormClientes: TFormClientes
         Width = 104
         TabOrder = 4
       end
-      object ComboBox1: TComboBox
+      object cbEstado: TComboBox
         Left = 90
         Height = 23
         Top = 132
