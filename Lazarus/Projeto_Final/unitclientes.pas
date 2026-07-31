@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, ComCtrls,
-  Buttons, StdCtrls;
+  Buttons, StdCtrls, DBGrids, unitDataModule;
 
 type
 
@@ -20,6 +20,7 @@ type
     bitGravar: TBitBtn;
     bitSair: TBitBtn;
     cbEstado: TComboBox;
+    DBGrid1: TDBGrid;
     edCidade: TEdit;
     edID: TEdit;
     edNome: TEdit;
@@ -38,6 +39,8 @@ type
     procedure bitCancelarClick(Sender: TObject);
     procedure bitSairClick(Sender: TObject);
     procedure FormActivate(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure FormShow(Sender: TObject);
     procedure limpaCampos;
     procedure habilitarCampos(valor:Boolean);
     procedure habilitarBotoes(Sender:TObject);
@@ -52,6 +55,7 @@ type
 var
   FormClientes: TFormClientes;
   situacao: integer; // sit = 1 -> incluir // sit = 2 -> alterar
+  valor: boolean;
 
 implementation
 
@@ -72,6 +76,17 @@ end;
 procedure TFormClientes.FormActivate(Sender: TObject);
 begin
   habilitarBotoes(FormClientes);
+end;
+
+procedure TFormClientes.FormCreate(Sender: TObject);
+begin
+  pgcPaginaUm.ActivePage:=(tbsArquivo);
+  valor := false;
+end;
+
+procedure TFormClientes.FormShow(Sender: TObject);
+begin
+
 end;
 
 procedure TFormClientes.limpaCampos;

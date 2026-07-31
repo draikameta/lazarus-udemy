@@ -1,23 +1,25 @@
 object FormClientes: TFormClientes
-  Left = 952
-  Height = 358
-  Top = 475
-  Width = 680
+  Left = 1159
+  Height = 357
+  Top = 625
+  Width = 679
   Align = alCustom
   BorderIcons = []
   Caption = 'Cadastro de Clientes'
-  ClientHeight = 358
-  ClientWidth = 680
+  ClientHeight = 357
+  ClientWidth = 679
   OnActivate = FormActivate
+  OnCreate = FormCreate
+  OnShow = FormShow
   LCLVersion = '3.2.0.0'
   object Panel1: TPanel
     Left = 0
     Height = 50
-    Top = 308
-    Width = 680
+    Top = 307
+    Width = 679
     Align = alBottom
     ClientHeight = 50
-    ClientWidth = 680
+    ClientWidth = 679
     Color = clTeal
     ParentBackground = False
     ParentColor = False
@@ -283,20 +285,33 @@ object FormClientes: TFormClientes
   end
   object pgcPaginaUm: TPageControl
     Left = 0
-    Height = 308
+    Height = 307
     Top = 0
-    Width = 680
-    ActivePage = tbsDados
+    Width = 679
+    ActivePage = tbsArquivo
     Align = alClient
-    TabIndex = 1
+    TabIndex = 0
     TabOrder = 1
     object tbsArquivo: TTabSheet
       Caption = 'Arquivo'
+      ClientHeight = 279
+      ClientWidth = 671
+      object DBGrid1: TDBGrid
+        Left = 0
+        Height = 279
+        Top = 0
+        Width = 671
+        Align = alClient
+        Color = clWindow
+        Columns = <>
+        DataSource = DM.dsClientes
+        TabOrder = 0
+      end
     end
     object tbsDados: TTabSheet
       Caption = 'Dados do Cliente'
-      ClientHeight = 280
-      ClientWidth = 672
+      ClientHeight = 279
+      ClientWidth = 671
       object lbID: TLabel
         Left = 24
         Height = 25

@@ -12,7 +12,7 @@
         <WindowIndex Value="-1"/>
         <TopLine Value="-1"/>
         <CursorPos X="-1" Y="-1"/>
-        <UsageCount Value="54"/>
+        <UsageCount Value="79"/>
       </Unit>
       <Unit>
         <Filename Value="unitprincipal.pas"/>
@@ -21,9 +21,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="unitPrincipal"/>
-        <TopLine Value="3"/>
-        <CursorPos Y="19"/>
-        <UsageCount Value="54"/>
+        <CursorPos X="5" Y="10"/>
+        <UsageCount Value="79"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -36,9 +35,9 @@
         <UnitName Value="unitClientes"/>
         <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="56"/>
-        <CursorPos X="6" Y="73"/>
-        <UsageCount Value="54"/>
+        <TopLine Value="78"/>
+        <CursorPos Y="89"/>
+        <UsageCount Value="79"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -50,8 +49,8 @@
         <ResourceBaseClass Value="DataModule"/>
         <UnitName Value="unitDataModule"/>
         <EditorIndex Value="2"/>
-        <CursorPos Y="11"/>
-        <UsageCount Value="46"/>
+        <CursorPos X="20"/>
+        <UsageCount Value="71"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -60,41 +59,13 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="unitFuncoes"/>
         <EditorIndex Value="3"/>
-        <TopLine Value="36"/>
+        <TopLine Value="55"/>
         <CursorPos Y="79"/>
-        <UsageCount Value="35"/>
+        <UsageCount Value="60"/>
         <Loaded Value="True"/>
       </Unit>
     </Units>
     <JumpHistory HistoryIndex="29">
-      <Position>
-        <Filename Value="unitclientes.pas"/>
-        <Caret Line="13" Column="18"/>
-      </Position>
-      <Position>
-        <Filename Value="unitclientes.pas"/>
-        <Caret Line="44" Column="21" TopLine="6"/>
-      </Position>
-      <Position>
-        <Filename Value="unitclientes.pas"/>
-        <Caret Line="40" Column="18" TopLine="7"/>
-      </Position>
-      <Position>
-        <Filename Value="unitclientes.pas"/>
-        <Caret Line="38" TopLine="2"/>
-      </Position>
-      <Position>
-        <Filename Value="unitfuncoes.pas"/>
-        <Caret Line="30" Column="30"/>
-      </Position>
-      <Position>
-        <Filename Value="unitfuncoes.pas"/>
-        <Caret Line="43" Column="15" TopLine="3"/>
-      </Position>
-      <Position>
-        <Filename Value="unitfuncoes.pas"/>
-        <Caret Line="15"/>
-      </Position>
       <Position>
         <Filename Value="unitfuncoes.pas"/>
         <Caret Line="29" Column="41" TopLine="21"/>
@@ -186,6 +157,34 @@
       <Position>
         <Filename Value="unitclientes.pas"/>
         <Caret Line="69" Column="22" TopLine="56"/>
+      </Position>
+      <Position>
+        <Filename Value="unitclientes.pas"/>
+        <Caret Line="111" Column="11" TopLine="105"/>
+      </Position>
+      <Position>
+        <Filename Value="unitclientes.pas"/>
+        <Caret Line="80" Column="36" TopLine="66"/>
+      </Position>
+      <Position>
+        <Filename Value="unitclientes.pas"/>
+        <Caret Line="79" Column="6" TopLine="73"/>
+      </Position>
+      <Position>
+        <Filename Value="unitclientes.pas"/>
+        <Caret Line="80" Column="6" TopLine="74"/>
+      </Position>
+      <Position>
+        <Filename Value="unitclientes.pas"/>
+        <Caret Line="79" Column="6" TopLine="73"/>
+      </Position>
+      <Position>
+        <Filename Value="unitclientes.pas"/>
+        <Caret Line="82" Column="18" TopLine="79"/>
+      </Position>
+      <Position>
+        <Filename Value="unitclientes.pas"/>
+        <Caret Line="58" Column="18" TopLine="58"/>
       </Position>
     </JumpHistory>
     <RunParams>
