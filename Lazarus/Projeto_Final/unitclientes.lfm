@@ -66,6 +66,7 @@ object FormClientes: TFormClientes
         0000000000000000000000000000000000000000000000000000000000000000
         0000000000000953D0C43FADF7F92982EDEE103AEA1F00000000
       }
+      OnClick = bitIncluirClick
       TabOrder = 0
     end
     object bitAlterar: TBitBtn
@@ -296,6 +297,7 @@ object FormClientes: TFormClientes
       Caption = 'Arquivo'
       ClientHeight = 279
       ClientWidth = 671
+      OnShow = tbsArquivoShow
       object DBGrid1: TDBGrid
         Left = 0
         Height = 279

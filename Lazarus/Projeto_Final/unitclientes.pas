@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, ComCtrls,
-  Buttons, StdCtrls, DBGrids, unitDataModule;
+  Buttons, StdCtrls, DBGrids, unitDataModule, unitFuncoes;
 
 type
 
@@ -37,6 +37,7 @@ type
     tbsDados: TTabSheet;
     tbsArquivo: TTabSheet;
     procedure bitCancelarClick(Sender: TObject);
+    procedure bitIncluirClick(Sender: TObject);
     procedure bitSairClick(Sender: TObject);
     procedure FormActivate(Sender: TObject);
     procedure FormCreate(Sender: TObject);
@@ -45,6 +46,7 @@ type
     procedure habilitarCampos(valor:Boolean);
     procedure habilitarBotoes(Sender:TObject);
     procedure desabilitarBotoes(Sender:TObject);
+    procedure tbsArquivoShow(Sender: TObject);
 
   private
 
@@ -68,6 +70,19 @@ begin
 
 end;
 
+procedure TFormClientes.bitIncluirClick(Sender: TObject);
+begin
+  tbsArquivo.TabVisible := false;
+  tbsDados.TabVisible := true;
+  pgcPaginaUm.ActivePage := (tbsDados);
+  situacao := 1;
+  limpaCampos;
+  habilitarCampos(true);
+  desabilitarBotoes(FormClientes);
+
+  edNome.SetFocus;
+end;
+
 procedure TFormClientes.bitSairClick(Sender: TObject);
 begin
   FormClientes.Close;
@@ -76,6 +91,7 @@ end;
 procedure TFormClientes.FormActivate(Sender: TObject);
 begin
   habilitarBotoes(FormClientes);
+  habilitarCampos(false);
 end;
 
 procedure TFormClientes.FormCreate(Sender: TObject);
@@ -86,7 +102,13 @@ end;
 
 procedure TFormClientes.FormShow(Sender: TObject);
 begin
-
+  situacao:= -1;
+  try
+    exibirClientes(DM.zQryClientes);
+  except
+    ShowMessage('Erro ao acessar o banco de dados!');
+    Exit;
+  end;
 end;
 
 procedure TFormClientes.limpaCampos;
@@ -108,6 +130,7 @@ begin
   edDocumento.Enabled:= valor;
   edCidade.Enabled:= valor;
   cbEstado.Enabled:= valor;
+  edID.Enabled:=false;
 
 end;
 
@@ -133,6 +156,16 @@ begin
   bitGravar.Enabled:= true;
   bitSair.Enabled:= false;
 
+end;
+
+procedure TFormClientes.tbsArquivoShow(Sender: TObject);
+begin
+  try
+    exibirClientes(DM.zQryClientes);
+  except
+    ShowMessage('Erro ao acessar o banco de dados!');
+    Exit;
+  end;
 end;
 
 end.
