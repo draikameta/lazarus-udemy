@@ -67,7 +67,10 @@ implementation
 
 procedure TFormClientes.bitCancelarClick(Sender: TObject);
 begin
-
+  tbsArquivo.TabVisible := true;
+  pgcPaginaUm.ActivePage;
+  habilitarBotoes(FormClientes);
+  habilitarCampos(false);
 end;
 
 procedure TFormClientes.bitIncluirClick(Sender: TObject);

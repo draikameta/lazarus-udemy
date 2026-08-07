@@ -1,7 +1,7 @@
 object FormClientes: TFormClientes
-  Left = 1141
+  Left = 1222
   Height = 357
-  Top = 528
+  Top = 419
   Width = 679
   Align = alCustom
   BorderIcons = []
@@ -289,9 +289,9 @@ object FormClientes: TFormClientes
     Height = 307
     Top = 0
     Width = 679
-    ActivePage = tbsArquivo
+    ActivePage = tbsDados
     Align = alClient
-    TabIndex = 0
+    TabIndex = 1
     TabOrder = 1
     object tbsArquivo: TTabSheet
       Caption = 'Arquivo'
