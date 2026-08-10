@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, ComCtrls,
-  Buttons, StdCtrls, DBGrids, unitDataModule, unitFuncoes;
+  Buttons, StdCtrls, DBGrids, unitDataModule, unitFuncoes, LCLType;
 
 type
 
@@ -36,7 +36,9 @@ type
     Panel1: TPanel;
     tbsDados: TTabSheet;
     tbsArquivo: TTabSheet;
+    procedure bitAlterarClick(Sender: TObject);
     procedure bitCancelarClick(Sender: TObject);
+    procedure bitGravarClick(Sender: TObject);
     procedure bitIncluirClick(Sender: TObject);
     procedure bitSairClick(Sender: TObject);
     procedure FormActivate(Sender: TObject);
@@ -47,6 +49,7 @@ type
     procedure habilitarBotoes(Sender:TObject);
     procedure desabilitarBotoes(Sender:TObject);
     procedure tbsArquivoShow(Sender: TObject);
+    procedure bancosParaInterface;
 
   private
 
@@ -72,6 +75,37 @@ begin
   habilitarBotoes(FormClientes);
   habilitarCampos(false);
 end;
+
+procedure TFormClientes.bitAlterarClick(Sender: TObject);
+begin
+  situacao := 2;
+  bancosParaInterface;
+  habilitarCampos(true);
+  desabilitarBotoes(FormClientes);
+  alterarCliente(DM.zQryAux,edNome.text,edEndereco.text,edCidade.text,cbEstado.text,edDocumento.text,StrToInt(edID.text));
+end;
+
+procedure TFormClientes.bitGravarClick(Sender: TObject);
+begin
+  if Application.MessageBox('Confirma a inclusão?','Confirmação',Mb_YesNo + MB_ICONINFORMATION) = idyes then
+  begin
+    case situacao of
+    1: // incluir
+      begin // case 1
+        incluirCliente(DM.zQryAux,edNome.text,edEndereco.text,edCidade.text,cbEstado.Text,edDocumento.text);
+
+      end;
+    end; // case
+  end; // if
+
+  tbsDados.TabVisible:=true;
+  tbsArquivo.TabVisible:=true;
+  pgcPaginaUm.ActivePage:=(tbsArquivo);
+  tbsArquivo.setFocus;
+  habilitarBotoes(FormClientes);
+  habilitarCampos(false);
+  situacao:= -1;
+end; // procedure
 
 procedure TFormClientes.bitIncluirClick(Sender: TObject);
 begin
@@ -169,7 +203,17 @@ begin
     ShowMessage('Erro ao acessar o banco de dados!');
     Exit;
   end;
+
 end;
 
+procedure TFormClientes.bancosParaInterface;
+begin
+  edID.text := DM.zQryClientes.FieldByName('ID').AsString;
+  edNome.text := DM.zQryClientes.FieldByName('NOME').AsString;
+  edDocumento.text := DM.zQryClientes.FieldByName('DOCUMENTO').AsString;
+  edCidade.text := DM.zQryClientes.FieldByName('CIDADE').AsString;
+  edEndereco.text := DM.zQryClientes.FieldByName('ENDERECO').AsString;
+  cbEstado.text := DM.zQryClientes.FieldByName('ESTADO').AsString;
+end;
 end.
 

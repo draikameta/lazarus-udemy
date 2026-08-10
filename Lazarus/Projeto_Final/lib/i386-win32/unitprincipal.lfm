@@ -1,7 +1,7 @@
 object FormPrincipal: TFormPrincipal
-  Left = 1277
+  Left = 1228
   Height = 374
-  Top = 436
+  Top = 493
   Width = 604
   Caption = 'Projeto Final'
   ClientHeight = 374

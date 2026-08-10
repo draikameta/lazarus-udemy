@@ -31,7 +31,7 @@ begin
 Query.Close;
 Query.SQL.Clear;
 Query.SQL.Add(' INSERT INTO CLIENTE(ID,NOME,ENDERECO,CIDADE,ESTADO,DOCUMENTO)');
-Query.SQL.Add(' VALUES (genid(id_cliente,1),:NOME,:ENDERECO,:CIDADE,:ESTADO,:DOCUMENTO)');
+Query.SQL.Add(' VALUES (gen_id(id_cliente,1),:NOME,:ENDERECO,:CIDADE,:ESTADO,:DOCUMENTO)');
 
 Query.Params[0].AsString:= Nome;
 Query.Params[1].AsString:= Endereco;

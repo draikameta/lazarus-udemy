@@ -1,7 +1,7 @@
 object FormClientes: TFormClientes
-  Left = 1146
+  Left = 1194
   Height = 357
-  Top = 540
+  Top = 498
   Width = 679
   Align = alCustom
   BorderIcons = []
@@ -111,6 +111,7 @@ object FormClientes: TFormClientes
         71F4C2884CF3CE9B63F3E6C080F3DEB478F3DEB579F3DEB578F3DEB576F3DDB4
         75F3DDB474F3E3B97AF6CF9954D9B86D260A0000000000000000
       }
+      OnClick = bitAlterarClick
       TabOrder = 1
     end
     object bitExcluir: TBitBtn
@@ -244,6 +245,7 @@ object FormClientes: TFormClientes
         00000000000000000000004E0048006800980F701FE91E812EF41E812EF40F70
         1FE900680098004E004800000000000000000000000000000000
       }
+      OnClick = bitGravarClick
       TabOrder = 4
     end
     object bitSair: TBitBtn
@@ -289,9 +291,9 @@ object FormClientes: TFormClientes
     Height = 307
     Top = 0
     Width = 679
-    ActivePage = tbsDados
+    ActivePage = tbsArquivo
     Align = alClient
-    TabIndex = 1
+    TabIndex = 0
     TabOrder = 1
     object tbsArquivo: TTabSheet
       Caption = 'Arquivo'
@@ -305,7 +307,43 @@ object FormClientes: TFormClientes
         Width = 671
         Align = alClient
         Color = clWindow
-        Columns = <>
+        Columns = <        
+          item
+            ReadOnly = True
+            Title.Caption = 'ID'
+            Width = 30
+            FieldName = 'ID'
+          end        
+          item
+            ReadOnly = True
+            Title.Caption = 'NOME'
+            Width = 170
+            FieldName = 'NOME'
+          end        
+          item
+            ReadOnly = True
+            Title.Caption = 'ENDERECO'
+            Width = 200
+            FieldName = 'ENDERECO'
+          end        
+          item
+            ReadOnly = True
+            Title.Caption = 'CIDADE'
+            Width = 75
+            FieldName = 'CIDADE'
+          end        
+          item
+            ReadOnly = True
+            Title.Caption = 'ESTADO'
+            Width = 65
+            FieldName = 'ESTADO'
+          end        
+          item
+            ReadOnly = True
+            Title.Caption = 'DOCUMENTO'
+            Width = 85
+            FieldName = 'DOCUMENTO'
+          end>
         DataSource = DM.dsClientes
         TabOrder = 0
       end

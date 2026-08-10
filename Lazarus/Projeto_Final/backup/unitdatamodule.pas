@@ -12,9 +12,11 @@ type
   { TDM }
 
   TDM = class(TDataModule)
+    dsAux: TDataSource;
     dsClientes: TDataSource;
     ZConnection1: TZConnection;
     zQryClientes: TZQuery;
+    zQryAux: TZQuery;
   private
 
   public
