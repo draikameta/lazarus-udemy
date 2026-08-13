@@ -26,6 +26,7 @@ type
     edNome: TEdit;
     edDocumento: TEdit;
     edEndereco: TEdit;
+    Image1: TImage;
     lbDocumento: TLabel;
     lbID: TLabel;
     lbNome: TLabel;
@@ -80,21 +81,74 @@ procedure TFormClientes.bitAlterarClick(Sender: TObject);
 begin
   situacao := 2;
   bancosParaInterface;
+  tbsArquivo.TabVisible := false;
+  tbsDados.TabVisible := true;
+  pgcPaginaUm.ActivePage := (tbsDados);
   habilitarCampos(true);
   desabilitarBotoes(FormClientes);
 end;
 
 procedure TFormClientes.bitGravarClick(Sender: TObject);
+var
+ValorAux: Int64;
+Nome, Cidade, Documento, Endereco, Estado: String;
 begin
   if Application.MessageBox('Confirma a inclusão?','Confirmação',Mb_YesNo + MB_ICONINFORMATION) = idyes then
   begin
+  Nome := Trim(edNome.Text);
+  Documento := Trim(edDocumento.Text);
+  Cidade := Trim(edCidade.Text);
+  Endereco := Trim(edEndereco.Text);
+  Estado := Trim(cbEstado.Text);
+
+// validação nome válido
+        if Length(Nome) < 3 then
+        begin
+          ShowMessage('O nome deve ter pelo menos 3 caracteres!');
+          edNome.SetFocus;
+          Exit;
+        end;
+// validação documento
+        if (Length(Documento) <> 11) and (Length(Documento) <> 14) then
+         begin
+           ShowMessage('O documento informado é inválido!');
+           edDocumento.SetFocus;
+           Exit;
+         end;
+// validação cidade
+        if (Length(Cidade) < 3) then
+         begin
+           ShowMessage('A cidade informada é inválida!');
+           edCidade.setFocus;
+           Exit;
+         end;
+// validação endereço
+        if (Length(Endereco) < 8) then
+         begin
+           ShowMessage('O endereço informado é inválido!');
+           edEndereco.setFocus;
+           Exit;
+         end;
+// validação estado
     case situacao of
     1: // incluir
       begin // case 1
+      if not TryStrToInt64(Documento, ValorAux) then
+         begin
+           ShowMessage('O documento deve conter apenas números!');
+           edDocumento.SetFocus;
+           Exit;
+         end;
         incluirCliente(DM.zQryAux,edNome.text,edEndereco.text,edCidade.text,cbEstado.Text,edDocumento.text);
       end;
     2: // alterar
-      begin
+      begin // case 2
+      if not TryStrToInt64(Documento, ValorAux) then
+         begin
+           ShowMessage('O documento deve conter apenas números!');
+           edDocumento.SetFocus;
+           Exit;
+         end;
         alterarCliente(DM.zQryAux,edNome.text,edEndereco.text,edCidade.text,cbEstado.text,edDocumento.text,StrToInt(edID.text));
       end;
     end; // case

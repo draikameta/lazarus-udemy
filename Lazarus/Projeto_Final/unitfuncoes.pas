@@ -21,7 +21,7 @@ Procedure exibirClientes(Query:TzQuery);
 begin
   Query.Close;
   Query.SQL.Clear;
-  Query.SQL.Add(' SELECT * FROM CLIENTE');
+  Query.SQL.Add(' SELECT * FROM CLIENTE ORDER BY ID');
   Query.ExecSQL;
   Query.Open;
 end;
