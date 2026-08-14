@@ -46,20 +46,21 @@ begin
   }
 // segunda forma
   try
-    StrToInt(edValorUm.text);
+    StrToFloat(edValorUm.text);
   except
     ShowMessage('Informe um valor válido para o primeiro valor!');
     Exit;
   end;
 
   try
-    StrToInt(edValorDois.text);
+    StrToFloat(edValorDois.text);
   except
     ShowMessage('Informe um valor válido para o segundo valor!');
     Exit;
   end;
 
-  ShowMessage('A soma é: ' + IntToStr(StrToInt(edValorUm.text) +  StrToInt(edValorDois.text)));
+//  ShowMessage('A soma é: ' + FloatToStr(StrToFloat(edValorUm.text) +  StrToFloat(edValorDois.text)));
+ showMessage(IntToDouble(StrToInt(edValorUm.text)));
 end;
 
 end.

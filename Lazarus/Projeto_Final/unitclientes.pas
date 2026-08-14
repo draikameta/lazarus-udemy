@@ -39,6 +39,7 @@ type
     tbsArquivo: TTabSheet;
     procedure bitAlterarClick(Sender: TObject);
     procedure bitCancelarClick(Sender: TObject);
+    procedure bitExcluirClick(Sender: TObject);
     procedure bitGravarClick(Sender: TObject);
     procedure bitIncluirClick(Sender: TObject);
     procedure bitSairClick(Sender: TObject);
@@ -75,6 +76,23 @@ begin
   pgcPaginaUm.ActivePage;
   habilitarBotoes(FormClientes);
   habilitarCampos(false);
+end;
+
+procedure TFormClientes.bitExcluirClick(Sender: TObject);
+var
+  id_cliente: integer;
+begin
+  if Application.MessageBox('Confirma a exclusão?','Exclusão',Mb_YesNo + MB_ICONINFORMATION) = idyes then
+     begin
+       id_cliente := DM.zQryClientes.FieldByName('ID').AsInteger;
+
+       excluirCliente(DM.zQryAux, id_cliente);
+     end;
+  exibirClientes(DM.zQryClientes);
+  tbsDados.TabVisible:=true;
+  tbsArquivo.TabVisible:=true;
+  pgcPaginaUm.ActivePage:=(tbsArquivo);
+
 end;
 
 procedure TFormClientes.bitAlterarClick(Sender: TObject);
@@ -130,6 +148,12 @@ begin
            Exit;
          end;
 // validação estado
+        if (Length(Estado) < 2) then
+         begin
+           ShowMessage('O estado informado é inválido!');
+           cbEstado.setFocus;
+           Exit;
+         end;
     case situacao of
     1: // incluir
       begin // case 1
@@ -223,7 +247,8 @@ begin
   edDocumento.Enabled:= valor;
   edCidade.Enabled:= valor;
   cbEstado.Enabled:= valor;
-  edID.Enabled:=false;
+  edID.Enabled:=true;
+  edID.ReadOnly:=true;
 
 end;
 
@@ -271,5 +296,8 @@ begin
   edEndereco.text := DM.zQryClientes.FieldByName('ENDERECO').AsString;
   cbEstado.text := DM.zQryClientes.FieldByName('ESTADO').AsString;
 end;
+
+
+
 end.
 

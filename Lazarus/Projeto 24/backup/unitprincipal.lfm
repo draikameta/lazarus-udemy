@@ -1,7 +1,7 @@
 object Form1: TForm1
-  Left = 468
+  Left = 469
   Height = 322
-  Top = 46
+  Top = 48
   Width = 615
   Caption = 'Form1'
   ClientHeight = 322

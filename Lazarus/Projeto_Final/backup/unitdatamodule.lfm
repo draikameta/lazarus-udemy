@@ -1,8 +1,8 @@
 object DM: TDM
   OldCreateOrder = False
   Height = 150
-  HorizontalOffset = 1706
-  VerticalOffset = 848
+  HorizontalOffset = 1655
+  VerticalOffset = 829
   Width = 215
   object ZConnection1: TZConnection
     ControlsCodePage = cCP_UTF8
@@ -39,7 +39,7 @@ object DM: TDM
     Top = 80
   end
   object dsAux: TDataSource
-    DataSet = zQryAux
+    DataSet = zQryClientes
     Left = 160
     Top = 80
   end

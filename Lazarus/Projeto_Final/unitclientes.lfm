@@ -156,6 +156,7 @@ object FormClientes: TFormClientes
         00000A74179A0A7417D00A7417F30A7417FF0A7417FF0A7417FF0A7417FF0A74
         17FF0A7417FF0A7417ED0A7417C50A74178F0000000000000000
       }
+      OnClick = bitExcluirClick
       TabOrder = 2
     end
     object bitCancelar: TBitBtn
@@ -5533,9 +5534,9 @@ object FormClientes: TFormClientes
     Height = 345
     Top = 0
     Width = 728
-    ActivePage = tbsArquivo
+    ActivePage = tbsDados
     Align = alClient
-    TabIndex = 0
+    TabIndex = 1
     TabOrder = 1
     object tbsArquivo: TTabSheet
       Caption = 'Arquivo'
@@ -5565,7 +5566,7 @@ object FormClientes: TFormClientes
           item
             ReadOnly = True
             Title.Caption = 'ENDERECO'
-            Width = 220
+            Width = 225
             FieldName = 'ENDERECO'
           end        
           item

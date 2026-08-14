@@ -1,10 +1,10 @@
 object Form1: TForm1
-  Left = -1378
-  Height = 267
-  Top = 208
+  Left = 469
+  Height = 322
+  Top = 48
   Width = 615
   Caption = 'Form1'
-  ClientHeight = 267
+  ClientHeight = 322
   ClientWidth = 615
   Font.CharSet = ANSI_CHARSET
   Font.Height = -16
@@ -45,6 +45,7 @@ object Form1: TForm1
     Top = 32
     Width = 75
     Caption = 'Somar'
+    Color = clCaptionText
     TabOrder = 2
     OnClick = btnSomarClick
   end
