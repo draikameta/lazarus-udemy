@@ -17,11 +17,12 @@ uses
 
 begin
   RequireDerivedFormResource:=True;
+  Application.Title:='Sistema';
   Application.Scaled:=True;
   Application.Initialize;
+  Application.CreateForm(TDM, DM);
   Application.CreateForm(TFormPrincipal, FormPrincipal);
   Application.CreateForm(TFormClientes, FormClientes);
-  Application.CreateForm(TDM, DM);
   Application.Run;
 end.
 

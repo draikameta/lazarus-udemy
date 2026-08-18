@@ -62,7 +62,7 @@ Procedure excluirCliente(Query:TzQuery; ID:Integer);
 begin
   Query.Close;
   Query.SQL.Clear;
-  Query.SQL.Add(' DELETE FROM CLIENTE WHERE ID ID=:ID');
+  Query.SQL.Add(' DELETE FROM CLIENTE WHERE ID=:ID');
 
   Query.Params[0].AsInteger:= ID;
 

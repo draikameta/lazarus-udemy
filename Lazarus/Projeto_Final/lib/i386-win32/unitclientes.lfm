@@ -1,7 +1,7 @@
 object FormClientes: TFormClientes
-  Left = 1156
+  Left = 1077
   Height = 395
-  Top = 487
+  Top = 498
   Width = 728
   Align = alCustom
   BorderIcons = []

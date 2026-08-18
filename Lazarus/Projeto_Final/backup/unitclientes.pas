@@ -27,7 +27,6 @@ type
     edDocumento: TEdit;
     edEndereco: TEdit;
     Image1: TImage;
-    Label1: TLabel;
     lbDocumento: TLabel;
     lbID: TLabel;
     lbNome: TLabel;
@@ -223,7 +222,6 @@ begin
   situacao:= -1;
   try
     exibirClientes(DM.zQryClientes);
-    ShowMessage(IntToStr(Label1.caption));
   except
     ShowMessage('Erro ao acessar o banco de dados!');
     Exit;

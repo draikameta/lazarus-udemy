@@ -1,7 +1,7 @@
 object FormClientes: TFormClientes
-  Left = 1156
+  Left = 991
   Height = 395
-  Top = 487
+  Top = 566
   Width = 728
   Align = alCustom
   BorderIcons = []
@@ -5721,13 +5721,6 @@ object FormClientes: TFormClientes
           'TO'
         )
         TabOrder = 5
-      end
-      object Label1: TLabel
-        Left = 87
-        Height = 15
-        Top = 207
-        Width = 21
-        Caption = '1,29'
       end
     end
   end

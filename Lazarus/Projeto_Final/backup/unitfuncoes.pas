@@ -15,10 +15,6 @@ Procedure alterarCliente(Query:TzQuery; Nome:String;Endereco:String;Cidade:Strin
 
 Procedure excluirCliente(Query:TzQuery; ID:Integer);
 
-function ValidarNome(const Valor: String): Boolean;
-
-function ValidarDocumento(const Valor: String): Boolean;
-
 implementation
 
 Procedure exibirClientes(Query:TzQuery);
@@ -73,27 +69,7 @@ begin
   Query.ExecSQL;
 end;
 
-// validações cadastro
 
-function ValidarNome(const Valor: String): Boolean; // nome
-begin
-  Result := Length(Trim(Valor)) >= 3;
-end;
-
-function ValidarDocumento(const Valor: String): Boolean; // documento
-var
-  Aux: Integer;
-  Limpo: String;
-begin
-  Limpo := Trim(Valor);
-  if (Length(Limpo) <> 11) and (Length(Limpo) <> 13) then
-    Exit(False);
-  Result := TryStrToInt(Limpo, Aux);
-end;
-
-function ValidarCidade(const Valor: String): Boolean;
-begin
-end;
 
 
 
